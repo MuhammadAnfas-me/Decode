@@ -1,0 +1,43 @@
+.why-choose-us-section {
+  background-color: var(--bg-secondary);
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.reason-card {
+  padding: 2.5rem 2rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  border-top: 3px solid transparent;
+}
+
+.reason-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--accent);
+}
+
+.reason-icon {
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  background: rgba(193, 18, 31, 0.1);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.reason-title {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.reason-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,88 @@
+.services-section {
+  background-color: var(--bg-secondary);
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.service-icon {
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  transition: color 0.4s ease, transform 0.4s ease;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.service-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.service-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 2;
+}
+
+.service-hover-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(193, 18, 31, 0.15) 0%, rgba(193, 18, 31, 0) 70%);
+  border-radius: 50%;
+  z-index: 0;
+  transition: width 0.5s ease, height 0.5s ease;
+  opacity: 0;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(193, 18, 31, 0.3);
+}
+
+.service-card:hover .service-icon {
+  color: var(--accent);
+  transform: scale(1.1);
+  border-color: rgba(193, 18, 31, 0.2);
+}
+
+.service-card:hover .service-hover-glow {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
