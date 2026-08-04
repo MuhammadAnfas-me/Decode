@@ -10,20 +10,24 @@ const protect = asyncHandler(async (req, res, next) => {
     req.headers.authorization &&
     req.headers.authorization.startsWith('Bearer')
   ) {
-    token = req.headers.authorization.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
-    req.admin = await Admin.findById(decoded.id).select('-password');
-    
-    if (!req.admin) {
-      throw new ApiError(401, 'Not authorized, admin not found');
-    }
-    
-    if (!req.admin.isActive) {
-      throw new ApiError(401, 'Not authorized, admin account deactivated');
-    }
+    try {
+      token = req.headers.authorization.split(' ')[1];
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      
+      req.admin = await Admin.findById(decoded.id).select('-password');
+      
+      if (!req.admin) {
+        throw new ApiError(401, 'Not authorized, admin not found');
+      }
+      
+      if (!req.admin.isActive) {
+        throw new ApiError(401, 'Not authorized, admin account deactivated');
+      }
 
-    next();
+      next();
+    } catch (error) {
+      throw new ApiError(401, 'Not authorized, token failed');
+    }
   } else {
     throw new ApiError(401, 'Not authorized, no token');
   }
@@ -31,11 +35,11 @@ const protect = asyncHandler(async (req, res, next) => {
 
 const authorize = (...roles) => {
   return (req, res, next) => {
-    if (!req.admin || !roles.includes(req.admin.role)) {
-      return next(new ApiError(
+    if (!roles.includes(req.admin.role)) {
+      throw new ApiError(
         403,
-        `Role (${req.admin?.role}) is not authorized to access this resource`
-      ));
+        `Role (${req.admin.role}) is not authorized to access this resource`
+      );
     }
     next();
   };

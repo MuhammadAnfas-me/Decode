@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
+const mongoSanitize = require('express-mongo-sanitize');
 const morgan = require('morgan');
 const { notFound, errorHandler } = require('./middleware/error.middleware');
 
@@ -24,6 +25,7 @@ app.use(cors());
 app.use(compression());
 app.use(express.json({ limit: '16kb' }));
 app.use(express.urlencoded({ extended: true, limit: '16kb' }));
+// app.use(mongoSanitize()); // Strip keys starting with '$' or containing '.' to prevent NoSQL injection
 app.use(morgan('dev'));
 
 // Rate Limiting
